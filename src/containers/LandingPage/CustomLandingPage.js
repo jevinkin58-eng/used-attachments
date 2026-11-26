@@ -404,7 +404,7 @@ const CTASection = () => (
     <div className={css.ctaInner}>
       <h2 className={css.ctaTitle}>Ready to Buy or Sell?</h2>
       <p className={css.ctaSubtitle}>
-        List your attachments for free and reach buyers across Canada.
+        List your attachments and reach buyers across Canada.
       </p>
       <div className={css.ctaButtons}>
         <NamedLink name="SearchPage" className={css.ctaButtonPrimary}>

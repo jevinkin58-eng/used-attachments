@@ -3,6 +3,11 @@
    MxLocker / SidelineSwap marketplace style
    ============================================ */
 
+/* ---- Page-level overflow fix ---- */
+:global(#main-content) {
+  overflow-x: hidden;
+}
+
 /* ---- Hero Section ---- */
 .hero {
   position: relative;
@@ -17,6 +22,7 @@
   background-size: cover;
   background-position: center;
   padding: 60px 24px 48px;
+  overflow: hidden;
 }
 
 .heroOverlay {
@@ -769,6 +775,8 @@
 @media (max-width: 768px) {
   .heroTitle {
     font-size: 30px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .heroSubtitle {
@@ -783,6 +791,7 @@
   .heroSearchWrapper {
     border-radius: 12px;
     flex-direction: column;
+    max-width: 100%;
   }
 
   .heroSearchInner {
@@ -793,6 +802,12 @@
     border-radius: 0 0 12px 12px;
   }
 
+  .quickCatSection {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
   .categoryGrid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -800,6 +815,10 @@
 
   .categoryCard {
     height: 200px;
+  }
+
+  .categoryCardTitle {
+    font-size: 18px;
   }
 
   .listingsGrid {
@@ -843,16 +862,35 @@
     font-size: 24px;
   }
 
+  .ctaSection {
+    padding: 48px 20px;
+  }
+
   .sectionHeader {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
+
+  .featuredCtaButton {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
 }
 
 @media (max-width: 480px) {
   .heroTitle {
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .heroSubtitle {
+    font-size: 14px;
+  }
+
+  .heroLabel {
+    font-size: 11px;
+    padding: 4px 10px;
   }
 
   .listingsGrid {
@@ -882,5 +920,19 @@
   .quickCatIcon {
     width: 32px;
     height: 32px;
+  }
+
+  .ctaButtonPrimary,
+  .ctaButtonSecondary {
+    padding: 12px 24px;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
