@@ -751,6 +751,56 @@
   hyphens: auto;
 }
 
+/* Shipping Quote Button */
+.shippingQuoteSection {
+  padding: 0 24px;
+  margin-bottom: 32px;
+
+  @media (--viewportMedium) {
+    padding: 0;
+    margin-bottom: 40px;
+  }
+}
+
+.shippingQuoteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background-color: var(--marketplaceColor);
+  color: var(--colorWhite);
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  font-size: 16px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+  transition: var(--transitionStyleButton);
+
+  &:hover {
+    background-color: var(--marketplaceColorDark);
+    transform: scale(1.01);
+    box-shadow: var(--boxShadowButton);
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.shippingQuoteIcon {
+  font-size: 20px;
+}
+
+.shippingQuoteNote {
+  composes: marketplaceTinyFontStyles from global;
+  color: var(--colorGrey500);
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
 .productGallery {
   margin: 0 0 36px 0;
 

@@ -27,6 +27,7 @@ const SectionAuthorMaybe = props => {
     onSubmitInquiry,
     currentUser,
     onManageDisableScrolling,
+    initialInquiryMessage,
   } = props;
 
   if (!listing.author) {
@@ -68,6 +69,7 @@ const SectionAuthorMaybe = props => {
           sendInquiryError={sendInquiryError}
           onSubmit={onSubmitInquiry}
           inProgress={sendInquiryInProgress}
+          initialValues={initialInquiryMessage ? { message: initialInquiryMessage } : undefined}
         />
       </Modal>
     </section>

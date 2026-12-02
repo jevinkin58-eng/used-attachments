@@ -64,6 +64,7 @@ export const ListingPageComponent = props => {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(
     props.inquiryModalOpenForListingId === props.params.id
   );
+  const [shippingQuoteMessage, setShippingQuoteMessage] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -173,6 +174,22 @@ export const ListingPageComponent = props => {
     location,
     setInquiryModalOpen,
   });
+  // Handler for "Request Shipping Quote" button
+  const onRequestShippingQuote = () => {
+    const weight = publicData?.weight || 'Not specified';
+    const province = publicData?.province || 'Not specified';
+    const shippingMsg =
+      `Hi, I'd like to request a shipping quote for this item.\n\n` +
+      `Item: ${title}\n` +
+      `Weight: ${weight}\n` +
+      `Location: ${province}\n\n` +
+      `Please provide a freight shipping estimate. Thanks!`;
+    setShippingQuoteMessage(shippingMsg);
+
+    // Use the same contact user flow (handles auth checks, redirects, etc.)
+    onContactUser();
+  };
+
   // Note: this is for inquire transition to inquiry state in booking, purchase and negotiation processes.
   // Inquiry process is handled through handleSubmit.
   const onSubmitInquiry = handleSubmitInquiry({
@@ -283,6 +300,22 @@ export const ListingPageComponent = props => {
               intl={intl}
             />
 
+            {!isOwnListing && (
+              <div className={css.shippingQuoteSection}>
+                <button
+                  className={css.shippingQuoteButton}
+                  onClick={onRequestShippingQuote}
+                  type="button"
+                >
+                  <span className={css.shippingQuoteIcon}>🚚</span>
+                  Request Shipping Quote
+                </button>
+                <p className={css.shippingQuoteNote}>
+                  Get a freight shipping estimate for this item. Our team will provide a custom quote based on your location.
+                </p>
+              </div>
+            )}
+
             <SectionMapMaybe
               geolocation={geolocation}
               publicData={publicData}
@@ -296,12 +329,16 @@ export const ListingPageComponent = props => {
               authorDisplayName={authorDisplayName}
               onContactUser={onContactUser}
               isInquiryModalOpen={isAuthenticated && inquiryModalOpen}
-              onCloseInquiryModal={() => setInquiryModalOpen(false)}
+              onCloseInquiryModal={() => {
+                setInquiryModalOpen(false);
+                setShippingQuoteMessage(null);
+              }}
               sendInquiryError={sendInquiryError}
               sendInquiryInProgress={sendInquiryInProgress}
               onSubmitInquiry={onSubmitInquiry}
               currentUser={currentUser}
               onManageDisableScrolling={onManageDisableScrolling}
+              initialInquiryMessage={shippingQuoteMessage}
             />
           </div>
           <div className={css.orderColumnForProductLayout}>
